@@ -50,7 +50,11 @@ load_config() {
     [[ -n "${seen[$key]:-}" ]] || die "Required config key: $key"
   done
   [[ "$SIS_PROJECT" =~ ^[a-z0-9][a-z0-9_-]{0,40}$ ]] || die 'Invalid SIS_PROJECT.'
-  [[ -n "$SIS_IMAGE" && "$SIS_IMAGE" != -* ]] || die 'Invalid SIS_IMAGE.'
+  [[ -n "$SIS_IMAGE" && "$SIS_IMAGE" != -* && "$SIS_IMAGE" != *[[:space:]]* ]] || die 'Invalid SIS_IMAGE.'
+  # Docker supplies docker.io/library and the latest tag when they are omitted.
+  if [[ "$SIS_IMAGE" =~ ^((index\.)?docker\.io/)?(library/)?postgres(:latest)?$ ]]; then
+    die 'This image name is reserved for PostgreSQL. Choose a separate SIS_IMAGE.'
+  fi
   [[ "$POSTGRES_DB" =~ ^[a-zA-Z_][a-zA-Z0-9_]{0,62}$ ]] || die 'Invalid POSTGRES_DB.'
   [[ "$POSTGRES_USER" =~ ^[a-zA-Z_][a-zA-Z0-9_]{0,62}$ ]] || die 'Invalid POSTGRES_USER.'
   [[ "$POSTGRES_PASSWORD" =~ [^[:space:]] ]] || die 'POSTGRES_PASSWORD must not be blank.'

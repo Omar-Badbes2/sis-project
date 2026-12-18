@@ -2,6 +2,10 @@
 
 ## Lifecycle
 
+Each of the five scripts accepts `--help` without a configuration file or a running
+Docker daemon. An unrecognized argument returns exit code 1 before any resource changes.
+For example, `./scripts/stop.sh --help` prints usage and leaves the database running.
+
 ```bash
 ./scripts/start.sh      # create or reuse the network and data volume; run both containers
 ./scripts/status.sh     # show both containers, network and volume

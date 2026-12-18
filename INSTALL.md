@@ -42,7 +42,10 @@ the containers and network it created during that attempt and retains the volume
 
 ## Configuration
 
-The .env parser accepts literal KEY=value lines (no shell expansion, quotes, or unknown keys).
+Write one literal `KEY=value` per line. Do not add shell quotes. The parser preserves
+characters such as `$`, `#` and `=` inside a value and rejects duplicate or unknown keys.
+Choose a separate app image name without whitespace. The scripts reject `postgres`,
+`postgres:latest` and equivalent Docker Hub names to protect the database image.
 Do not commit .env. The initial example password is only for a local fictional-data demo.
 
 | Variable | Default/example | Purpose |
