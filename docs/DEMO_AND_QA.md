@@ -53,6 +53,25 @@ stop/start because PostgreSQL stores its files in a named volume. The duplicate 
 returns exit code 3 and the invalid email returns 2. These failures are intentional.
 Optional: demonstrate reset on a disposable demo volume only using ./scripts/reset.sh --yes.
 
+### Demonstrate an atomic update
+
+Run this exercise on a disposable database after the first add, while 1001 still
+has its original address. Check that ID 7 and `tan@school.edu` are unused.
+
+```bash
+./sis add --id 7 --name Kim --surname Tan --dept Art --email tan@school.edu
+./sis list
+./sis update --id 7 --name Deniz --email ali@school.edu
+echo "$?"
+./sis list
+./sis delete --id 7
+```
+
+The first list shows numeric ordering. The conflicting email triggers exit 3.
+Compare both lists and point out that Kim's name and address both stayed unchanged.
+This checks rollback after SQL execution. The invalid-email example in the main
+demo exercises the earlier input validation step.
+
 ## Expected instructor questions
 
 | Question | Suggested answer |
