@@ -7,6 +7,7 @@ if [[ $# == 1 && $1 == --help ]]; then echo "$usage"; exit 0; fi
 (( $# == 0 )) || die "$usage"
 require_docker
 load_config create
+check_ownership
 # Only clean up IDs returned by this startup, even if a name was already taken.
 created_network=
 created_db=
@@ -50,7 +51,7 @@ fi
 printf 'Waiting for PostgreSQL...\n'
 ready=0
 for ((attempt=1; attempt<=60; attempt++)); do
-  if docker exec "$DB_CONTAINER" pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" >/dev/null 2>&1; then
+  if db_ready; then
     ready=1
     break
   fi

@@ -6,4 +6,7 @@ require_docker
 load_config read
 if ! exists container "$APP_CONTAINER"; then die 'Application not started. Run ./scripts/start.sh.'; fi
 owns_resource container "$APP_CONTAINER"
+if [[ "$(docker container inspect --format '{{.State.Running}}' "$APP_CONTAINER")" != true ]]; then
+  die 'Application container is stopped. Run ./scripts/start.sh.'
+fi
 exec docker exec "$APP_CONTAINER" sis "$@"

@@ -19,6 +19,17 @@ Repeated start rebuilds the app and recreates its stateless container but retain
 Stop asks PostgreSQL to shut down before removing the database container. It keeps the volume.
 Reset requires confirmation and deletes the named volume. The built image remains available.
 
+### Reading status
+
+`./scripts/status.sh` reports each container's state and checks whether a running
+database accepts TCP connections. Wait for `PostgreSQL: ready` before a demo.
+An `exited` container can be recovered with `./scripts/start.sh`. After a normal
+stop, both containers and the network should be absent and the volume should be present.
+
+If status reports a name collision, check `SIS_ENV_FILE` and `SIS_PROJECT`.
+Start, stop and reset check existing ownership labels before changing resources.
+Use a separate project prefix for a separate database.
+
 ## Student operations
 
 ```bash

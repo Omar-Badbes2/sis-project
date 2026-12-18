@@ -67,16 +67,30 @@ load_config() {
   export DB_CONTAINER APP_CONTAINER SIS_NETWORK SIS_VOLUME
   export POSTGRES_DB POSTGRES_USER DOCKERHUB_USERNAME
 }
-owns_resource() {
-  local kind=$1 name=$2 label
+resource_owner() {
+  local kind=$1 name=$2
   if [[ "$kind" == container ]]; then
-    label="$(docker container inspect --format "{{ index .Config.Labels \"$OWNER_LABEL\" }}" "$name")"
+    docker container inspect --format "{{ index .Config.Labels \"$OWNER_LABEL\" }}" "$name"
   else
-    label="$(docker "$kind" inspect --format "{{ index .Labels \"$OWNER_LABEL\" }}" "$name")"
+    docker "$kind" inspect --format "{{ index .Labels \"$OWNER_LABEL\" }}" "$name"
   fi
-  [[ "$label" == "$SIS_PROJECT" ]] || die "Refusing to modify unowned $kind '$name'."
+}
+owns_resource() {
+  [[ "$(resource_owner "$1" "$2")" == "$SIS_PROJECT" ]] || die "Refusing to modify unowned $1 '$2'."
 }
 exists() { docker "$1" inspect "$2" >/dev/null 2>&1; }
+check_ownership() {
+  # Catch name collisions before changing other parts of a running project.
+  local container
+  for container in "$APP_CONTAINER" "$DB_CONTAINER"; do
+    if exists container "$container"; then owns_resource container "$container"; fi
+  done
+  if exists network "$SIS_NETWORK"; then owns_resource network "$SIS_NETWORK"; fi
+  if exists volume "$SIS_VOLUME"; then owns_resource volume "$SIS_VOLUME"; fi
+}
+db_ready() {
+  docker exec "$DB_CONTAINER" pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" >/dev/null 2>&1
+}
 remove_container() {
   if exists container "$1"; then
     owns_resource container "$1"
