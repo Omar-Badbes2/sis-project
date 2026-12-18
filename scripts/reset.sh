@@ -16,6 +16,7 @@ fi
 if exists volume "$SIS_VOLUME"; then owns_resource volume "$SIS_VOLUME"; fi
 "$SIS_ROOT/scripts/stop.sh"
 if exists volume "$SIS_VOLUME"; then
+  owns_resource volume "$SIS_VOLUME"
   docker volume rm "$SIS_VOLUME" >/dev/null
 fi
 printf 'Reset complete; database volume is removed.\n'

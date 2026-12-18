@@ -100,8 +100,9 @@ database; the standard container design deliberately does not expose a host DB p
 - **Authentication failed after modifying .env**: an existing volume retains the original
   database credentials. Restore the previous settings or migrate credentials properly.
 - **Permission denied running scripts**: run chmod +x as shown above; check LF line endings.
-- **Network/container name collision**: use a separate SIS_PROJECT prefix. Scripts refuse to
-  modify resources lacking the matching ownership label.
+- **Name collision**. Run `./scripts/status.sh` to locate a container, bridge or volume
+  whose `org.sis.project` label differs from `SIS_PROJECT`. Restore the original configuration
+  to access its records. For an independent instance choose a fresh project prefix and app tag.
 - **Schema/database errors**: review app stderr and `docker exec sis-project-app cat /tmp/sis.log`.
 - **Need a clean demo database**: run reset only after confirming data can be discarded.
 

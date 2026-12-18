@@ -4,6 +4,7 @@ set -Eeuo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 require_docker
 load_config read
+check_ownership
 remove_container "$APP_CONTAINER"
 remove_container "$DB_CONTAINER"
 remove_network
