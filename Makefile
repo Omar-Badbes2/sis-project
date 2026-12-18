@@ -7,7 +7,7 @@ CORE = src/student.cpp src/cli.cpp
 APP = $(CORE) src/database.cpp src/logger.cpp src/main.cpp
 HEADERS = $(wildcard include/*.hpp)
 
-.PHONY: all unit native test scripts-check check integration clean
+.PHONY: all unit native test scripts-check check integration package clean
 all: build/sis
 build:
 	mkdir -p build
@@ -29,5 +29,7 @@ scripts-check:
 check: unit native scripts-check
 integration:
 	./tests/integration.sh
+package:
+	python3 tools/package.py
 clean:
 	rm -rf build
