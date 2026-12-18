@@ -95,6 +95,14 @@ pass 'delete'
 expect_exit 4 docker exec -e 'PGOPTIONS=-c search_path=pg_catalog' "$project-app" sis list > "$workdir/rows"
 [[ ! -s "$workdir/rows" ]]
 pass 'SQL failure produces no partial list'
+docker exec "$project-app" cat /tmp/sis.log > "$workdir/app.log"
+grep -Fq 'update rejected: duplicate value; rolled back' "$workdir/app.log"
+grep -Fq 'list: SQL error 42P01' "$workdir/app.log"
+if grep -Fq -e 'integration-only-password' -e '@school.edu' -e 'Yilmaz' -e "O'Connor" "$workdir/app.log"; then
+  echo 'The app logged a credential or student record' >&2
+  exit 1
+fi
+pass 'failed operations log diagnostics without record data or credentials'
 docker stop "$project-db" >/dev/null
 expect_exit 4 "$sis" list
 pass 'broken connection'
