@@ -66,6 +66,12 @@ Back up real data before upgrading. This assignment uses postgres:latest as requ
 
 ## Native development (optional)
 
+These native build commands were tested on Ubuntu 24.04 with libpqxx 7.8.1.
+The Ubuntu 26.04 runner with libpqxx 7.10 aborted on exit from `./build/sis --help`,
+matching a [reported libpqxx issue](https://github.com/jtv/libpqxx/issues/1195).
+Use Ubuntu 24.04 for the native build or run the standard Docker setup, which supplies
+its own compiler and libraries.
+
 ```bash
 sudo apt-get update
 sudo apt-get install -y g++ make pkg-config libpqxx-dev shellcheck
