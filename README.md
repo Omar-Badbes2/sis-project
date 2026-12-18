@@ -76,6 +76,7 @@ Run from the repository root. Quote arguments containing spaces.
 | sis | Host CLI wrapper using docker exec |
 | scripts/ | Bash orchestration |
 | tests/ | Unit and integration suite |
+| tools/package.py | Build and verify a ZIP from the checked-out commit |
 | .github/workflows/ci.yml | GitHub Actions |
 | .env.example | Local configuration template |
 | INSTALL.md, MANUAL.md | Installation and operating instructions |
@@ -97,6 +98,17 @@ pkg-config. See [installation requirements](INSTALL.md).
 The GitHub Actions workflow defines a native build, unit tests, ShellCheck and Docker
 integration tests on Linux. See the [local verification results](docs/VERIFICATION.md)
 for the tested versions and output from both suites.
+
+## Submission archive
+
+From a clean Git checkout, run `make package` with Python 3 installed. It creates
+`00210304114 - OMAR - BADUBAIS.zip` in the project root. The command verifies
+the file list, file contents and executable flags against the current commit,
+including the hidden workflow file. It reports the commit ID and archive checksum.
+Local build outputs and untracked secrets stay out of the archive.
+
+After extracting the ZIP, enter `sis-project` and run `make check` followed by
+`make integration`. Both commands work without the Git history.
 
 ## Docker Hub
 

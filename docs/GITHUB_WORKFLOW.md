@@ -37,24 +37,24 @@ git push -u origin feature/input-validation
 Never commit .env or access tokens. Use your school-email Git identity. Review all code and cite
 external references and any permitted AI help according to course rules.
 
-## Suggested issue backlog
+## Implementation and review evidence
 
-| Issue | Acceptance criteria |
+The following work took place on 18 December 2026. The repository and its review
+links require access to the private project.
+
+| Work | Evidence |
 |---|---|
-| Repository setup | README, license, ignore rules, branches and board |
-| DB design | Schema, constraints, connection and initialization |
-| CLI parsing | Commands and flag parsing with help text |
-| Student validation | IDs, strings, emails, missing/duplicate options |
-| CRUD | Parameterized SQL for all four operations |
-| Transactions and errors | Commit/rollback, meaningful errors and logging |
-| Docker build | Multi-stage app image, postgres image, private bridge, volume |
-| Bash lifecycle | Idempotent start, stop, reset, status, push, pg_isready |
-| Automated tests | Unit and integration tests plus actual run evidence |
-| CI and image publishing | Verified GitHub Actions, public image and tags |
-| Documentation and demo | README, INSTALL, MANUAL, presentation and demo |
+| Initial CLI, database, Docker and CI setup | [PR 1](https://github.com/Omar-Badbes2/sis-project/pull/1) |
+| Offline script help and configuration safety | [PR 10](https://github.com/Omar-Badbes2/sis-project/pull/10) for issues 2 and 3 |
+| Ownership checks, readiness and recovery | [PR 11](https://github.com/Omar-Badbes2/sis-project/pull/11) for issues 4 and 5 |
+| Input boundaries and log privacy | [PR 12](https://github.com/Omar-Badbes2/sis-project/pull/12) for issue 7 |
+| Exact student lists, ordering and rollback | [PR 13](https://github.com/Omar-Badbes2/sis-project/pull/13) for issue 6 |
+| Local and hosted checklist | [PR 14](https://github.com/Omar-Badbes2/sis-project/pull/14) for issue 8 |
+| Reproducible submission archive | [Issue 9](https://github.com/Omar-Badbes2/sis-project/issues/9) |
 
-Use the GitHub issue template. Link real issues to corresponding PRs and update the
-project board as work actually progresses.
+OpenAI Codex assisted with code changes, testing, documentation and GitHub operations.
+The reviews labeled as automated are comments from Codex. Personal review, course
+permission for assistance and weekly progress require separate evidence.
 
 ## Activity targets from course guidelines
 
@@ -75,11 +75,11 @@ The Blackboard submission deadline is **18 December 2026 at 11:59 PM**.
 - [x] Create the private repository, `main`, `develop` and a feature branch.
 - [ ] Verify the required GitHub activity and self-review evidence.
 - [x] Run all tests on a Docker-capable host.
-- [ ] Confirm GitHub Actions passes.
+- [x] Confirm GitHub Actions passes on the implementation and checklist pull requests.
 - [x] Publish public omarbadubais2/sis-project-app:v1.0 and :latest.
 - [x] Verify real Docker Hub URL and update README publication status.
 - [ ] Review and understand project, confirm permitted AI assistance.
 - [ ] Personalize/verify presentation and rehearse live demo.
-- [ ] ZIP entire project as 00210304114 - OMAR - BADUBAIS.zip; exclude .env and secrets.
+- [ ] Run `make package` from the final commit and verify the submission ZIP.
 - [ ] Upload the project to Blackboard by the deadline and verify the submission receipt.
 - [ ] Attend the presentation (missing it results in 0 under the provided guidelines).

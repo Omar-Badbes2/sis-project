@@ -7,11 +7,11 @@ Tests ran on 2026-12-18 in the Ubuntu 24.04 workspace.
 | Native C++17 build | Passed. The CLI linked against libpqxx and libpq, and `./build/sis --help` exited successfully. |
 | [Unit tests](UNIT_TEST_RESULTS.txt) | 34/34 passed on the host, including ID, email, UTF-8 and command boundaries. |
 | Native CLI | All four checks passed without a database, including the stdout and stderr contract and failure to write the log. |
-| [Docker integration checks](INTEGRATION_TEST_RESULTS.txt) | 19/19 passed against PostgreSQL 19.0. The linked output contains the version, individual results and final count. |
+| [Docker integration checks](INTEGRATION_TEST_RESULTS.txt) | 25/25 passed against PostgreSQL 19.0. The suite checked the complete TSV output, repeated startup, ownership collisions and recovery. |
 | Docker configuration | The multi-stage build succeeded. The app ran as `sis` on an internal bridge with no published PostgreSQL port. |
 | [Public Docker Hub image](https://hub.docker.com/r/omarbadubais2/sis-project-app) | Anonymous pulls of `v1.0` and `latest` succeeded. The published CLI displayed help successfully. |
-| Bash | All eight files passed `bash -n` and ShellCheck with no findings. |
-| Configuration | Nine local checks passed, covering line endings, required and duplicate keys, password validation and project names. |
+| Bash | All twelve shell files passed syntax checks and ShellCheck. The required script inventory passed and no Compose manifest was present. |
+| Configuration | Ten parser checks and five script argument checks passed without contacting Docker. |
 | Workflow file | PyYAML parsed `.github/workflows/ci.yml` locally. [GitHub Actions](https://github.com/Omar-Badbes2/sis-project/actions/workflows/ci.yml) records hosted runs for each revision. |
 
 The integration suite used a temporary configuration and a separate named volume.
@@ -43,10 +43,10 @@ sha256:c65aee5e71afd6051c19dfa486f3c56b0b930a498a55e1f1e6a8355234f15d1e
 Run these commands from the project root with a reachable Docker daemon.
 
 ```bash
-make -B unit
-make -B all
-./build/sis --help
-for script in scripts/*.sh sis tests/integration.sh; do bash -n "$script" || exit 1; done
-shellcheck -x scripts/*.sh sis tests/integration.sh
+make check
 make integration
 ```
+
+`make check` includes `shellcheck scripts/*.sh` and a second pass that follows
+the sourced files. The workflow runs the same tests and then verifies the
+submission archive with `make package` inside the Git checkout.
