@@ -1,0 +1,27 @@
+PASS 01 blank password rejected
+postgres (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)
+PASS 02 running containers, internal bridge, no host DB port and non-root app
+PASS 03 add and list
+PASS 04 idempotent start preserves records
+PASS 05 duplicate ID
+PASS 06 UTF-8 round trip and duplicate email
+PASS 07 numeric ID order is independent of insertion order
+PASS 08 all editable fields change together and other rows stay intact
+PASS 09 input validation
+PASS 10 partial update
+PASS 11 atomic rollback on unique constraint
+PASS 12 SQL punctuation treated as literal data
+PASS 13 missing student
+PASS 14 delete
+PASS 15 SQL failure produces no partial list
+PASS 16 failed operations log diagnostics without record data or credentials
+PASS 17 broken connection
+PASS 18 operation logging
+PASS 19 failed startup cleans new resources and preserves the volume
+PASS 20 stop/start retains volume and data
+PASS 21 noninteractive reset requires confirmation
+PASS 22 deleting the last row restores the header-only result
+PASS 23 reset is idempotent and removes data
+PASS 24 stopped app reports how to recover
+PASS 25 ownership collision leaves the other project and the owned app untouched
+25 integration checks passed.
