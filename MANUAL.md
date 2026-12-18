@@ -53,6 +53,24 @@ records sorted by ID; an empty database shows only the header.
 | 5 | Other application/configuration failure |
 | 1 (script) | Docker/orchestration/configuration failure |
 
+### Using the CLI in a shell
+
+Check the exit status before interpreting output. For example, a failed database
+query and a successful query with no student records have different meanings.
+
+```bash
+if rows=$(./sis list); then
+  printf '%s\n' "$rows"
+else
+  code=$?
+  printf 'List failed with exit code %s\n' "$code" >&2
+fi
+```
+
+An empty table still prints the header. When the query fails, the program leaves
+stdout empty. A native build can run `./build/sis --help` without a database.
+The `./sis` wrapper needs the app container even for help.
+
 The CLI prints output on stdout and logs/errors on stderr. Inspect the current app container log:
 
 ```bash

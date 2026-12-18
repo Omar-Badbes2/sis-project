@@ -5,7 +5,8 @@ Tests ran on 2026-12-18 in the Ubuntu 24.04 workspace.
 | Check | Result |
 |---|---|
 | Native C++17 build | Passed. The CLI linked against libpqxx and libpq, and `./build/sis --help` exited successfully. |
-| [Unit tests](UNIT_TEST_RESULTS.txt) | 27/27 passed on the host and again during the Docker build. |
+| [Unit tests](UNIT_TEST_RESULTS.txt) | 34/34 passed on the host, including ID, email, UTF-8 and command boundaries. |
+| Native CLI | All four checks passed without a database, including the stdout and stderr contract and failure to write the log. |
 | [Docker integration checks](INTEGRATION_TEST_RESULTS.txt) | 19/19 passed against PostgreSQL 19.0. The linked output contains the version, individual results and final count. |
 | Docker configuration | The multi-stage build succeeded. The app ran as `sis` on an internal bridge with no published PostgreSQL port. |
 | [Public Docker Hub image](https://hub.docker.com/r/omarbadubais2/sis-project-app) | Anonymous pulls of `v1.0` and `latest` succeeded. The published CLI displayed help successfully. |
