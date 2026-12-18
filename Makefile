@@ -7,7 +7,7 @@ CORE = src/student.cpp src/cli.cpp
 APP = $(CORE) src/database.cpp src/logger.cpp src/main.cpp
 HEADERS = $(wildcard include/*.hpp)
 
-.PHONY: all unit test integration clean
+.PHONY: all unit native test integration clean
 all: build/sis
 build:
 	mkdir -p build
@@ -17,6 +17,8 @@ build/unit_tests: tests/unit.cpp $(CORE) $(HEADERS) | build
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(CORE) tests/unit.cpp -o $@
 unit: build/unit_tests
 	./build/unit_tests
+native: build/sis
+	./tests/native.sh
 test: unit
 integration:
 	./tests/integration.sh

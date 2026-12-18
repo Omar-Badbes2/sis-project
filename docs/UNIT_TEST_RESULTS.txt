@@ -2,6 +2,8 @@ mkdir -p build
 g++ -Iinclude -O2 -std=c++17 -Wall -Wextra -Wpedantic src/student.cpp src/cli.cpp tests/unit.cpp -o build/unit_tests
 ./build/unit_tests
 PASS positive ID
+PASS maximum database ID
+PASS strict decimal IDs
 PASS zero ID
 PASS negative ID
 PASS non-numeric ID
@@ -9,6 +11,7 @@ PASS overflow ID
 PASS email acceptance
 PASS email rejection
 PASS email dot rejection
+PASS email byte limit
 PASS blank name
 PASS control characters
 PASS long name
@@ -20,12 +23,16 @@ PASS valid add
 PASS missing field
 PASS partial update
 PASS empty update
+PASS all editable fields in arbitrary order
 PASS duplicate option
 PASS unknown option
 PASS missing option value
+PASS option in value position
+PASS init accepts no flags
 PASS list
 PASS extra list argument
 PASS delete
 PASS help
+PASS help aliases and unknown commands
 PASS SQL punctuation remains literal data
-27/27 tests passed
+34/34 tests passed
