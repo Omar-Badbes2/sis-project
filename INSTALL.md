@@ -25,7 +25,7 @@ Use LF line endings in Bash scripts. Git users can set `git config core.autocrlf
 
 ```bash
 cd sis-project
-chmod +x sis scripts/*.sh tests/integration.sh
+chmod +x sis scripts/*.sh tests/*.sh
 cp .env.example .env
 chmod 600 .env
 nano .env
@@ -81,6 +81,7 @@ sudo apt-get install -y g++ make pkg-config libpqxx-dev shellcheck
 make unit
 make all
 make native
+make scripts-check
 ./build/sis --help
 ```
 

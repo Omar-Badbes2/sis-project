@@ -7,7 +7,7 @@ CORE = src/student.cpp src/cli.cpp
 APP = $(CORE) src/database.cpp src/logger.cpp src/main.cpp
 HEADERS = $(wildcard include/*.hpp)
 
-.PHONY: all unit native test integration clean
+.PHONY: all unit native test scripts-check check integration clean
 all: build/sis
 build:
 	mkdir -p build
@@ -20,6 +20,13 @@ unit: build/unit_tests
 native: build/sis
 	./tests/native.sh
 test: unit
+scripts-check:
+	./tests/layout.sh
+	shellcheck scripts/*.sh
+	shellcheck -x scripts/*.sh sis tests/*.sh
+	./tests/config.sh
+	./tests/script_args.sh
+check: unit native scripts-check
 integration:
 	./tests/integration.sh
 clean:

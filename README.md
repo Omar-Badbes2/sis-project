@@ -39,7 +39,7 @@ Install Docker Engine on Ubuntu or Docker Desktop with WSL2 integration on Windo
 (see [INSTALL.md](INSTALL.md)). From a Bash terminal:
 
 ```bash
-chmod +x sis scripts/*.sh tests/integration.sh
+chmod +x sis scripts/*.sh tests/*.sh
 cp .env.example .env
 chmod 600 .env
 # Edit .env; use a strong local password for anything beyond sample data.
@@ -84,11 +84,15 @@ Run from the repository root. Quote arguments containing spaces.
 ## Testing
 
 ```bash
-make unit                 # C++ compiler only
-make all                  # requires libpqxx-dev and pkg-config
-make integration          # running Docker daemon; isolated test resources
-shellcheck -x scripts/*.sh sis tests/integration.sh
+make check                # native CLI, unit tests, configuration and Bash checks
+make integration          # isolated Docker resources and a real PostgreSQL instance
 ```
+
+For a quick check without Docker or a C++ compiler, run `make scripts-check`.
+It verifies the five lifecycle scripts, checks for unexpected Compose files, runs
+ShellCheck and exercises the configuration parser and script arguments. For C++
+parser tests alone, run `make unit`. The native application requires libpqxx and
+pkg-config. See [installation requirements](INSTALL.md).
 
 The GitHub Actions workflow defines a native build, unit tests, ShellCheck and Docker
 integration tests on Linux. See the [local verification results](docs/VERIFICATION.md)

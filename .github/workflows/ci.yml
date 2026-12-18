@@ -20,14 +20,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y g++ make pkg-config libpqxx-dev shellcheck
-      - name: Compile native project and test
-        run: |
-          make unit
-          make all
-          ./build/sis --help
-      - name: Check script syntax and style
-        run: |
-          shellcheck -x scripts/*.sh sis tests/integration.sh
-          for script in scripts/*.sh sis tests/integration.sh; do bash -n "$script"; done
+      - name: Run native tests, configuration checks and ShellCheck
+        run: make check
       - name: Run Docker integration tests
         run: make integration
