@@ -80,8 +80,12 @@ sudo apt-get update
 sudo apt-get install -y g++ make pkg-config libpqxx-dev shellcheck
 make unit
 make all
+make native
 ./build/sis --help
 ```
+
+`make native` runs the linked executable with a temporary log and no database credentials.
+It checks help, invalid input, configuration errors and logging failures without starting Docker.
 
 The normal CLI is `./sis`, which executes the program inside the container. Native database
 commands require DB_HOST, DB_PORT, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD and a reachable
