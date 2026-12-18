@@ -45,6 +45,20 @@ Add requires all five fields. Update requires the ID and at least one editable f
 The ID is immutable. Delete requires only the ID. List shows a tab-separated header and
 records sorted by ID; an empty database shows only the header.
 
+### Updating several fields together
+
+The following example assumes student 7 already exists and the new address is unused.
+
+```bash
+./sis update --id 7 --name Deniz --surname Aydin --dept "Applied Science" --email new@school.edu
+./sis list
+```
+
+The row for 7 appears before 1001 even when 1001 was added first. If a different
+student already uses the requested email address, the update returns 3 and all
+four fields keep their previous values. Correct the email and retry the entire
+update. Other students' records are unaffected.
+
 ## Validation and errors
 
 - ID: decimal integer 1 through 2147483647; unique.
