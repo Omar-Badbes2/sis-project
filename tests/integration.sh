@@ -11,6 +11,7 @@ export SIS_ENV_FILE="$workdir/test.env"
 project="${workdir##*/}"
 project="${project,,}"
 image="$project:local"
+foreign_db=
 cat > "$SIS_ENV_FILE" <<CONFIG
 SIS_PROJECT=$project
 SIS_IMAGE=$image
@@ -21,6 +22,7 @@ DOCKERHUB_USERNAME=
 CONFIG
 cleanup() {
   local rc=$?
+  if [[ -n "$foreign_db" ]]; then docker rm "$foreign_db" >/dev/null 2>&1 || true; fi
   "$ROOT/scripts/reset.sh" --yes >/dev/null 2>&1 || true
   docker image rm "$image" >/dev/null 2>&1 || true
   rm -rf "$workdir"
@@ -51,6 +53,7 @@ docker exec "$project-db" postgres --version
 "$ROOT/scripts/status.sh" > "$workdir/status"
 grep -F "$project-app: running" "$workdir/status"
 grep -F "$project-db: running" "$workdir/status"
+grep -Fx 'PostgreSQL: ready' "$workdir/status"
 [[ "$(docker network inspect --format '{{.Driver}} {{.Internal}}' "$project-net")" == 'bridge true' ]]
 [[ "$(docker container inspect --format '{{len .HostConfig.PortBindings}}' "$project-db")" == 0 ]]
 [[ "$(docker exec "$project-app" id -un)" == sis ]]
@@ -96,6 +99,7 @@ expect_exit 4 docker exec -e 'PGOPTIONS=-c search_path=pg_catalog' "$project-app
 [[ ! -s "$workdir/rows" ]]
 pass 'SQL failure produces no partial list'
 docker stop "$project-db" >/dev/null
+"$ROOT/scripts/status.sh" | grep -Fx "$project-db: exited"
 expect_exit 4 "$sis" list
 pass 'broken connection'
 "$start"
@@ -128,4 +132,20 @@ done
 if docker volume inspect "$project-data" >/dev/null 2>&1; then exit 1; fi
 if docker network inspect "$project-net" >/dev/null 2>&1; then exit 1; fi
 pass 'reset is idempotent and removes data'
+# Reuse only this suite's disposable names. Neither fixture needs to run.
+docker create --name "$project-app" --label "org.sis.project=$project" "$image" >/dev/null
+expect_exit 1 "$sis" list 2>"$workdir/stopped"
+grep -F 'Application container is stopped' "$workdir/stopped"
+pass 'stopped app reports how to recover'
+foreign_db="$(docker create --name "$project-db" --label 'org.sis.project=other' "$image")"
+"$ROOT/scripts/status.sh" | grep -Fx "$project-db: name collision"
+expect_exit 1 "$stop"
+expect_exit 1 "$reset" --yes
+expect_exit 1 "$start"
+docker container inspect "$project-app" "$foreign_db" >/dev/null
+if docker volume inspect "$project-data" >/dev/null 2>&1; then exit 1; fi
+docker rm "$foreign_db" >/dev/null
+foreign_db=
+"$stop"
+pass 'ownership collision leaves the other project and the owned app untouched'
 printf '%d integration checks passed.\n' "$passed"

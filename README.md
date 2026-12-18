@@ -64,7 +64,7 @@ Run from the repository root. Quote arguments containing spaces.
 - Friendly failure messages and nonzero exit codes.
 - Timestamped logs on stderr and in the app container at /tmp/sis.log.
 - Idempotent Bash lifecycle scripts, internal Docker network and named volume.
-- 27 C++ unit tests and 19 isolated Docker integration checks.
+- C++ unit tests and isolated Docker checks for CRUD, rollback, recovery and resource ownership.
 
 ## Repository layout
 
