@@ -2,6 +2,9 @@
 set -Eeuo pipefail
 # shellcheck source=scripts/common.sh
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
+usage='Usage: start.sh'
+if [[ $# == 1 && $1 == --help ]]; then echo "$usage"; exit 0; fi
+(( $# == 0 )) || die "$usage"
 require_docker
 load_config create
 # Only clean up IDs returned by this startup, even if a name was already taken.

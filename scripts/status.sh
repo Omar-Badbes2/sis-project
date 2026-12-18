@@ -2,6 +2,9 @@
 set -Eeuo pipefail
 # shellcheck source=scripts/common.sh
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
+usage='Usage: status.sh'
+if [[ $# == 1 && $1 == --help ]]; then echo "$usage"; exit 0; fi
+(( $# == 0 )) || die "$usage"
 require_docker
 load_config read
 printf 'Project: %s\n' "$SIS_PROJECT"
