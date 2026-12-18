@@ -1,0 +1,31 @@
+mkdir -p build
+g++ -Iinclude -O2 -std=c++17 -Wall -Wextra -Wpedantic src/student.cpp src/cli.cpp tests/unit.cpp -o build/unit_tests
+./build/unit_tests
+PASS positive ID
+PASS zero ID
+PASS negative ID
+PASS non-numeric ID
+PASS overflow ID
+PASS email acceptance
+PASS email rejection
+PASS email dot rejection
+PASS blank name
+PASS control characters
+PASS long name
+PASS multilingual text and UTF-8 byte limit
+PASS invalid and incomplete UTF-8
+PASS Unicode control characters
+PASS Unicode blank text
+PASS valid add
+PASS missing field
+PASS partial update
+PASS empty update
+PASS duplicate option
+PASS unknown option
+PASS missing option value
+PASS list
+PASS extra list argument
+PASS delete
+PASS help
+PASS SQL punctuation remains literal data
+27/27 tests passed

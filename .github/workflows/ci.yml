@@ -1,0 +1,33 @@
+name: SIS CI
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    # Match the tested native toolchain. Ubuntu 26.04's libpqxx 7.10 can abort at exit.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ make pkg-config libpqxx-dev shellcheck
+      - name: Compile native project and test
+        run: |
+          make unit
+          make all
+          ./build/sis --help
+      - name: Check script syntax and style
+        run: |
+          shellcheck -x scripts/*.sh sis tests/integration.sh
+          for script in scripts/*.sh sis tests/integration.sh; do bash -n "$script"; done
+      - name: Run Docker integration tests
+        run: make integration

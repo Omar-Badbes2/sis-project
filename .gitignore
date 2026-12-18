@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+build/
+*.log
+*.zip
+.idea/
+.vscode/
+.DS_Store
