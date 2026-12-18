@@ -24,3 +24,5 @@ jobs:
         run: make check
       - name: Run Docker integration tests
         run: make integration
+      - name: Verify the submission ZIP against the checked-out commit
+        run: make package
