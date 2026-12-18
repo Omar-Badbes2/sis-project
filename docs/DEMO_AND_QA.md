@@ -22,6 +22,10 @@ I will explain the architecture, demonstrate CRUD and show how testing and CI wo
 Run from the project root. If the existing volume contains valuable data, do not reset it.
 Choose unused IDs or use a separate SIS_PROJECT prefix and config file.
 
+After the second start, point out the two running containers, `PostgreSQL: ready`,
+and the named volume. If a resource shows a name collision, check the selected
+configuration before continuing. After stopping, show that only the volume remains.
+
 ```bash
 ./scripts/start.sh
 ./scripts/start.sh
@@ -35,6 +39,7 @@ Choose unused IDs or use a separate SIS_PROJECT prefix and config file.
 ./sis list
 docker exec sis-project-app cat /tmp/sis.log
 ./scripts/stop.sh
+./scripts/status.sh
 ./scripts/start.sh
 ./sis list
 ./sis delete --id 1001
