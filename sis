@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+# shellcheck source=scripts/common.sh
+source "$(dirname -- "${BASH_SOURCE[0]}")/scripts/common.sh"
+require_docker
+load_config read
+if ! exists container "$APP_CONTAINER"; then die 'Application not started. Run ./scripts/start.sh.'; fi
+owns_resource container "$APP_CONTAINER"
+exec docker exec "$APP_CONTAINER" sis "$@"

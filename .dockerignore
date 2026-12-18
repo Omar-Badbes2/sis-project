@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!Makefile
+!include/
+!include/**
+!src/
+!src/**
+!tests/
+!tests/unit.cpp

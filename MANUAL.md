@@ -1,0 +1,60 @@
+# User manual
+
+## Lifecycle
+
+```bash
+./scripts/start.sh      # create or reuse the network and data volume; run both containers
+./scripts/status.sh     # show both containers, network and volume
+./scripts/stop.sh       # remove containers and bridge; preserve student data
+./scripts/reset.sh      # interactive confirmation, then delete all student data
+./scripts/reset.sh --yes  # deliberate noninteractive destructive reset
+./scripts/push.sh v1.0 # publish image after docker login
+```
+
+Repeated start rebuilds the app and recreates its stateless container but retains the database.
+Stop asks PostgreSQL to shut down before removing the database container. It keeps the volume.
+Reset requires confirmation and deletes the named volume. The built image remains available.
+
+## Student operations
+
+```bash
+./sis add --id 1001 --name Ali --surname Yilmaz --dept CSE --email ali@school.edu
+./sis list
+./sis update --id 1001 --email ali.yilmaz@school.edu
+./sis update --id 1001 --dept "Computer Engineering" --name Ali
+./sis delete --id 1001
+./sis --help
+```
+
+Add requires all five fields. Update requires the ID and at least one editable field.
+The ID is immutable. Delete requires only the ID. List shows a tab-separated header and
+records sorted by ID; an empty database shows only the header.
+
+## Validation and errors
+
+- ID: decimal integer 1 through 2147483647; unique.
+- Name, surname and department must each contain valid UTF-8 text of at most 100 bytes.
+  The CLI rejects control characters and fields containing only whitespace, including Unicode spaces.
+- Email: conventional ASCII address, maximum 254 bytes; unique (case-sensitive).
+  This is not a full RFC email validator and does not verify mailbox existence.
+- Missing/malformed options and duplicate options are rejected.
+- Values containing SQL punctuation remain literal data because queries use parameters.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Command completed |
+| 2 | Invalid input or CLI usage |
+| 3 | Duplicate value or missing record |
+| 4 | PostgreSQL connection or SQL failure |
+| 5 | Other application/configuration failure |
+| 1 (script) | Docker/orchestration/configuration failure |
+
+The CLI prints output on stdout and logs/errors on stderr. Inspect the current app container log:
+
+```bash
+docker exec sis-project-app cat /tmp/sis.log
+```
+
+The file is temporary inside the application container. It is cleared when the app container
+is recreated. Logs omit the DB password and student personal details. For production,
+use proper secrets management, authentication, and protected centralized logging.
